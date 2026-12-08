@@ -1,0 +1,558 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  /* Single Brown Color Scheme - Dark to Light */
+  --brown-900: #5D3A1A;  /* Darkest - for primary buttons, headers */
+  --brown-800: #8B4513;  /* Dark - for secondary buttons, borders */
+  --brown-700: #A0522D;  /* Medium - for accents */
+  --brown-600: #D2691E;  /* Light - for highlights */
+  --brown-100: #F5F5DC;  /* Very light - for backgrounds */
+  --brown-50: #FAEBD7;   /* Lightest - for hover states */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-roboto-mono);
+  /* Custom brown colors */
+  --color-brown-900: var(--brown-900);
+  --color-brown-800: var(--brown-800);
+  --color-brown-700: var(--brown-700);
+  --color-brown-600: var(--brown-600);
+  --color-brown-100: var(--brown-100);
+  --color-brown-50: var(--brown-50);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Print-only elements - hidden in normal view */
+.print-only {
+  display: none;
+}
+
+/* Print styles for thermal printer */
+@media print {
+  @page {
+    size: 58mm auto;
+    margin: 0;
+  }
+  
+  html, body {
+    background: white;
+    color: black;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    font-size: 10px;
+    margin: 0;
+    padding: 0;
+    width: 58mm;
+    min-width: 58mm;
+  }
+  
+  body > * {
+    display: none !important;
+  }
+  
+  #bill-modal {
+    display: block !important;
+    position: relative;
+    left: 0;
+    top: 0;
+    transform: none;
+    width: 58mm !important;
+    max-width: 58mm !important;
+    min-width: 58mm !important;
+    padding: 2mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: white !important;
+    margin: 0 !important;
+  }
+  
+  #bill-modal > * {
+    display: block !important;
+  }
+  
+  #bill-modal .no-print {
+    display: none !important;
+  }
+  
+  #bill-modal .print-only {
+    display: block !important;
+  }
+  
+  /* Hotel name styling - professional look */
+  .print-only h1 {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 2px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+  }
+  
+  .print-only h2 {
+    font-size: 10px;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 4px 0;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+  }
+  
+  .print-only p {
+    font-size: 8px;
+    text-align: center;
+    margin: 1px 0;
+    line-height: 1.1;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+  }
+  
+  /* Table styling for thermal printer */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 2px 0;
+    font-size: 8px;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+  }
+  
+  th {
+    border-bottom: 1px dashed #000 !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    padding: 2px 1px !important;
+    font-size: 8px;
+    font-weight: bold;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  
+  td {
+    border: none !important;
+    padding: 1px !important;
+    font-size: 10px;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+  }
+  
+  /* Amount summary styling */
+  .bg-gradient-to-r {
+    background: none !important;
+    padding: 3px 0 !important;
+    border-top: 1px dashed #000 !important;
+    border-bottom: 1px dashed #000 !important;
+    margin: 3px 0 !important;
+  }
+  
+  .flex {
+    display: flex !important;
+    justify-content: space-between !important;
+    margin: 1px 0 !important;
+  }
+  
+  /* Ensure final amount is visible */
+  .border-t-2 {
+    border-top: 2px dashed #000 !important;
+  }
+  
+  .pt-3 {
+    padding-top: 5px !important;
+  }
+  
+  /* Text visibility in print */
+  .text-xl, .text-3xl, .text-lg {
+    color: #000 !important;
+    font-size: 11px !important;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+  }
+  
+  .text-3xl {
+    font-size: 13px !important;
+    font-weight: bold !important;
+  }
+  
+  .bg-gradient-to-r, .bg-clip-text {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+    color: #000 !important;
+  }
+  
+  /* Hide description column in print */
+  .no-print {
+    display: none !important;
+  }
+  
+  /* Compact spacing */
+  * {
+    margin: 0;
+    padding: 0;
+  }
+  
+  .space-y-4 > * + * {
+    margin-top: 3px !important;
+  }
+  
+  .space-y-3 > * + * {
+    margin-top: 2px !important;
+  }
+  
+  .p-6 {
+    padding: 3px !important;
+  }
+  
+  .rounded-xl {
+    border-radius: 0 !important;
+  }
+  
+  .shadow-xl {
+    box-shadow: none !important;
+  }
+  
+  /* Thank you message styling */
+  .print-only .mt-4 {
+    margin-top: 10px !important;
+  }
+  
+  .print-only .border-t {
+    border-top: 1px dashed #000 !important;
+    margin-top: 8px !important;
+    padding-top: 5px !important;
+  }
+  
+  .print-only .border-t-2 {
+    border-top: 2px dashed #000 !important;
+  }
+  
+  .print-only p {
+    font-size: 9px !important;
+    margin: 2px 0 !important;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+  }
+  
+  .print-only .text-sm {
+    font-size: 11px !important;
+    font-weight: bold !important;
+  }
+  
+  .print-only .text-xs {
+    font-size: 8px !important;
+  }
+  
+  /* Ensure all text is visible */
+  * {
+    color: #000 !important;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+  }
+  
+  /* Center alignment for print-only sections */
+  .print-only {
+    text-align: center;
+  }
+  
+  .print-only .text-center {
+    text-align: center;
+  }
+  
+  /* Professional divider lines */
+  .border-dashed {
+    border-style: dashed !important;
+  }
+  
+  .border-b-2 {
+    border-bottom: 2px dashed #000 !important;
+  }
+}
+
+/* Modern animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin3d {
+  0% {
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+  25% {
+    transform: rotateY(90deg) rotateX(10deg);
+  }
+  50% {
+    transform: rotateY(180deg) rotateX(0deg);
+  }
+  75% {
+    transform: rotateY(270deg) rotateX(-10deg);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(0deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(34, 197, 94, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* Google Translate Styles */
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.goog-te-gadget {
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
+
+.goog-te-combo {
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  background-color: white !important;
+  font-size: 14px !important;
+  color: #374151 !important;
+  min-width: 100% !important;
+  width: 100% !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+.goog-te-combo:focus {
+  outline: none !important;
+  border-color: #8B4513 !important;
+  box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.1) !important;
+}
+
+/* Hide Google Translate attribution */
+.goog-logo-link {
+  display: none !important;
+}
+
+.goog-te-gadget .goog-te-combo {
+  background-color: white !important;
+}
+
+/* Hide the "powered by Google" text but keep the dropdown */
+.goog-te-gadget .goog-te-combo {
+  display: block !important;
+  visibility: visible !important;
+}
+
+.goog-te-gadget-simple {
+  background-color: white !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+}
+
+.goog-te-gadget-simple .goog-te-menu-value span {
+  color: #374151 !important;
+}
+
+/* Skip translate bar */
+.skiptranslate {
+  display: none !important;
+}
+
+/* Hide the Google Translate toolbar */
+#google_translate_element,
+#google_translate_element_hidden {
+  display: none !important;
+}
+
+.goog-te-gadget {
+  color: #374151 !important;
+}
+
+.goog-te-gadget span:empty {
+  display: none !important;
+}
+
+/* Ensure translated text maintains styling */
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Hide the floating translation widget */
+.goog-te-balloon-frame {
+  display: none !important;
+}
+
+/* Prevent font changes on translated elements */
+body > * {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Keep dropdown options readable */
+.goog-te-menu {
+  font-family: Arial, Helvetica, sans-serif !important;
+  display: block !important;
+  visibility: visible !important;
+}
+
+.goog-te-menu-item {
+  font-family: Arial, Helvetica, sans-serif !important;
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Ensure the dropdown is visible */
+.goog-te-menu-value {
+  display: block !important;
+  visibility: visible !important;
+  color: #374151 !important;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 1.5s ease-in-out infinite;
+}
+
+.animate-fade-in-custom {
+  animation: fadeIn 1s ease-out;
+}
+
+.animate-fade-in-delayed {
+  animation: fadeIn 1s ease-out 0.3s both;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-spin3d {
+  animation: spin3d 3s ease-in-out infinite;
+}
+
+.animate-bounce-custom {
+  animation: bounce 1s infinite;
+}
+
+/* Smooth transitions for all interactive elements */
+button {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Table row hover effect */
+tr {
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Modal backdrop animation */
+.fixed.inset-0 {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Card hover effects */
+.hover\:shadow-2xl:hover {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Hide scrollbar for horizontal scrolling */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
